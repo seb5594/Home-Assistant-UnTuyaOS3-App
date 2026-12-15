@@ -87,7 +87,7 @@ The app can only use what the HAOS kernel ships. These are the Wi-Fi drivers HAO
 | Realtek | `rtl8xxxu`, `rtl8192cu`, `rtw88_8822bu`, `rtw88_8822cu`, `rtw88_8723du` |
 | Broadcom, Marvell | `brcmfmac` (USB), `mwifiex` (USB) |
 
-Built-in PCIe Wi-Fi is covered too (Intel `iwlwifi`, Atheros, MediaTek, Realtek, ...). Listed does **not** mean tested. So far only the AR9271 has flashed anything; the internal Realtek RTL8822CE connects, but its signal was often too weak. AP mode and the namespace handover depend on the driver, and the app checks both before it touches anything. The whole list with typical chips is in [docs/wifi-compatibility.md](docs/wifi-compatibility.md). Your adapter is not on the tested list? Please [report it](#help-grow-the-compatibility-list).
+Built-in PCIe Wi-Fi is covered too (Intel `iwlwifi`, Atheros, MediaTek, Realtek, ...). Listed does **not** mean tested. So far only the AR9271 has flashed anything; the internal Realtek RTL8822CE connects, but its signal was often too weak. AP mode and the namespace handover depend on the driver, and the app checks both before it touches anything. The whole list with typical chips is in [docs/wifi-compatibility.md](docs/wifi-compatibility.md). Your adapter is not on the tested list? Please [report it](#-help-grow-the-compatibility-list).
 
 ## 📦 Install
 

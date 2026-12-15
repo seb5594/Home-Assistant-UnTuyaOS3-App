@@ -74,7 +74,7 @@ Die App kann nur nutzen, was der HAOS-Kernel mitbringt. Das sind die WLAN-Treibe
 | Realtek | `rtl8xxxu`, `rtl8192cu`, `rtw88_8822bu`, `rtw88_8822cu`, `rtw88_8723du` |
 | Broadcom, Marvell | `brcmfmac` (USB), `mwifiex` (USB) |
 
-Eingebautes PCIe-WLAN ist ebenfalls abgedeckt (Intel `iwlwifi`, Atheros, MediaTek, Realtek, ...). Aufgelistet heißt **nicht** getestet. Bisher hat nur der AR9271 etwas geflasht. Das interne Realtek RTL8822CE verbindet sich zwar, hatte aber oft zu wenig Signal. AP-Modus und die Übergabe in den Namespace hängen vom Treiber ab, die App prüft beides, bevor sie irgendetwas anfasst. Die vollständige Liste mit typischen Chips steht in [docs/wifi-compatibility.md](docs/wifi-compatibility.md) (englisch). Dein Adapter fehlt in der Testliste? Dann [melde ihn](#hilf-bei-der-kompatibilitätsliste).
+Eingebautes PCIe-WLAN ist ebenfalls abgedeckt (Intel `iwlwifi`, Atheros, MediaTek, Realtek, ...). Aufgelistet heißt **nicht** getestet. Bisher hat nur der AR9271 etwas geflasht. Das interne Realtek RTL8822CE verbindet sich zwar, hatte aber oft zu wenig Signal. AP-Modus und die Übergabe in den Namespace hängen vom Treiber ab, die App prüft beides, bevor sie irgendetwas anfasst. Die vollständige Liste mit typischen Chips steht in [docs/wifi-compatibility.md](docs/wifi-compatibility.md) (englisch). Dein Adapter fehlt in der Testliste? Dann [melde ihn](#-hilf-bei-der-kompatibilitätsliste).
 
 ## 📦 Installation
 
