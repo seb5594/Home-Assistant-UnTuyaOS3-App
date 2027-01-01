@@ -87,7 +87,7 @@ The app can only use what the HAOS kernel ships. These are the Wi-Fi drivers HAO
 | Realtek | `rtl8xxxu`, `rtl8192cu`, `rtw88_8822bu`, `rtw88_8822cu`, `rtw88_8723du` |
 | Broadcom, Marvell | `brcmfmac` (USB), `mwifiex` (USB) |
 
-Built-in PCIe Wi-Fi is covered too (Intel `iwlwifi`, Atheros, MediaTek, Realtek, ...). Listed does **not** mean tested. So far only the AR9271 has flashed anything; the internal Realtek RTL8822CE connects, but its signal was often too weak. AP mode and the namespace handover depend on the driver, and the app checks both before it touches anything. The whole list with typical chips is in [docs/wifi-compatibility.md](docs/wifi-compatibility.md). Your adapter is not on the tested list? Please [report it](#-help-grow-the-compatibility-list).
+Built-in PCIe Wi-Fi is covered too (Intel `iwlwifi`, Atheros, MediaTek, Realtek, ...). Listed does **not** mean tested. So far, the AR9271 and a built-in Intel adapter (`iwlwifi`) have flashed devices with this app; the internal Realtek RTL8822CE connects, but its signal was often too weak. AP mode and the namespace handover depend on the driver, and the app checks both before it touches anything. The whole list with typical chips is in [docs/wifi-compatibility.md](docs/wifi-compatibility.md). Your adapter is not on the tested list? Please [report it](#-help-grow-the-compatibility-list).
 
 ## 📦 Install
 
@@ -119,6 +119,8 @@ Closing the browser does not cancel the session. When you come back the recent o
 - **USB stick on the bus but no interface.** The host driver or its firmware is missing. Plug it straight into the machine, press *Refresh adapters*, check Home Assistant's host log for `ath9k_htc` or firmware errors. The apps cannot install drivers.
 - **Signal around −90 dBm or worse.** Too weak, even right next to the lamp. Check the antenna, restart pairing mode or try another adapter.
 - **Device answers `0x0C` instead of `0x16`.** Wi-Fi and DHCP are fine, but this firmware does not speak the expected protocol. The app stops on purpose. Check the firmware version against upstream's [compatibility wiki](https://github.com/tuya-cloudcutter/UnTuyaOS3/wiki/Device-Compatibility).
+- **The device does not restart after *Reported OTA finished!*** Switch its power off and on once, then the new firmware starts. After you have entered your Wi-Fi, it can take up to ten minutes until the device appears in your network.
+- **A Wi-Fi network called `lsc-…-fallback` asks for a password.** The flash worked. This network belongs to my [ready-made LSC firmware](https://github.com/seb5594/Action_Battleton_Eurodomest_LSC-Smart-Custom-Firmware-Collection#after-flashing), and the password is `ESPHome1337`. Connect to it, open `http://192.168.4.1` and select your Wi-Fi.
 - **Anything else.** Read the *Log* tab of both apps, and have a look at [how it works](docs/how-it-works.md).
 
 ## 📈 Help grow the compatibility list

@@ -74,7 +74,7 @@ Die App kann nur nutzen, was der HAOS-Kernel mitbringt. Das sind die WLAN-Treibe
 | Realtek | `rtl8xxxu`, `rtl8192cu`, `rtw88_8822bu`, `rtw88_8822cu`, `rtw88_8723du` |
 | Broadcom, Marvell | `brcmfmac` (USB), `mwifiex` (USB) |
 
-Eingebautes PCIe-WLAN ist ebenfalls abgedeckt (Intel `iwlwifi`, Atheros, MediaTek, Realtek, ...). Aufgelistet heißt **nicht** getestet. Bisher hat nur der AR9271 etwas geflasht. Das interne Realtek RTL8822CE verbindet sich zwar, hatte aber oft zu wenig Signal. AP-Modus und die Übergabe in den Namespace hängen vom Treiber ab, die App prüft beides, bevor sie irgendetwas anfasst. Die vollständige Liste mit typischen Chips steht in [docs/wifi-compatibility.md](docs/wifi-compatibility.md) (englisch). Dein Adapter fehlt in der Testliste? Dann [melde ihn](#-hilf-bei-der-kompatibilitätsliste).
+Eingebautes PCIe-WLAN ist ebenfalls abgedeckt (Intel `iwlwifi`, Atheros, MediaTek, Realtek, ...). Aufgelistet heißt **nicht** getestet. Bislang wurden mit dieser App Geräte mit dem AR9271 und einem integrierten Intel-Adapter (`iwlwifi`) geflasht. Das interne Realtek RTL8822CE verbindet sich zwar, hatte aber oft zu wenig Signal. AP-Modus und die Übergabe in den Namespace hängen vom Treiber ab, die App prüft beides, bevor sie irgendetwas anfasst. Die vollständige Liste mit typischen Chips steht in [docs/wifi-compatibility.md](docs/wifi-compatibility.md) (englisch). Dein Adapter fehlt in der Testliste? Dann [melde ihn](#-hilf-bei-der-kompatibilitätsliste).
 
 ## 📦 Installation
 
@@ -106,6 +106,8 @@ Das Schließen des Browsers bricht die Sitzung nicht ab, beim Wiederkommen wird 
 - **USB-Stick am Bus, aber keine Schnittstelle.** Es fehlt der Host-Treiber oder dessen Firmware. Direkt am Rechner einstecken, *Refresh adapters* drücken, im Host-Log von Home Assistant nach `ath9k_htc` oder Firmware-Fehlern schauen. Die Apps können keine Treiber installieren.
 - **Signal um −90 dBm oder schlechter.** Zu schwach, auch direkt neben der Lampe. Antenne prüfen, Kopplungsmodus neu starten oder einen anderen Adapter probieren.
 - **Gerät antwortet `0x0C` statt `0x16`.** WLAN und DHCP sind in Ordnung, aber diese Firmware spricht nicht das erwartete Protokoll. Die App hält absichtlich an. Prüfe die Firmware-Version im [Kompatibilitäts-Wiki](https://github.com/tuya-cloudcutter/UnTuyaOS3/wiki/Device-Compatibility) des Originalprojekts.
+- **Das Gerät startet nach der Meldung *Reported OTA finished!* nicht neu.** Schalte es einmal aus und wieder ein, dann wird die neue Firmware gestartet. Nachdem du deine WLAN-Daten eingegeben hast, kann es bis zu zehn Minuten dauern, bis das Gerät in deinem Netzwerk angezeigt wird.
+- **Ein WLAN-Netzwerk namens `lsc-…-fallback` fordert ein Passwort an.** Das Flashen hat funktioniert. Dieses Netzwerk gehört zu meiner [vorgefertigten LSC-Firmware](https://github.com/seb5594/Action_Battleton_Eurodomest_LSC-Smart-Custom-Firmware-Collection/blob/main/README.de.md), und das Passwort lautet `ESPHome1337`. Stelle eine Verbindung her, öffne `http://192.168.4.1` und wähle dein WLAN aus.
 - **Alles andere.** Lies den *Log*-Tab beider Apps und schau in [How it works](docs/how-it-works.md) (englisch).
 
 ## 📈 Hilf bei der Kompatibilitätsliste

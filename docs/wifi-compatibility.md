@@ -9,6 +9,8 @@ The device's own access point is 2.4 GHz, so an adapter that cannot do 2.4 GHz i
 | Adapter | Driver | Evidence | Verdict |
 | --- | --- | --- | --- |
 | Atheros AR9271 / UB91, USB `0cf3:9271` | `ath9k_htc` | Successful flash of an LSC Smart Floor Lamp (T1); also associated and got DHCP with other devices. HAOS kernel 6.18.52-haos. | Works |
+| Internal Intel (exact model not noted) | `iwlwifi` | Flash of an LSC Smart Wall Washer Light (T1), confirmed by the device. HAOS kernel 6.18.58-haos ([#16](https://github.com/seb5594/Home-Assistant-UnTuyaOS3-App/issues/16)). | Works |
+| MediaTek MT7922, PCIe `14c3:0616` | `mt7921e` | Flashes of five thermostats (T1 and BK7231N) with the upstream script in Docker on a Linux PC, not with this app ([#18](https://github.com/seb5594/Home-Assistant-UnTuyaOS3-App/issues/18), [#19](https://github.com/seb5594/Home-Assistant-UnTuyaOS3-App/issues/19)). | Chip and driver work, this app not tested |
 | Internal Realtek RTL8822CE | `rtw88_8822ce` | Namespace handover, association and DHCP confirmed in several runs. Some attempts ended at about −95 dBm, never reaching DHCP. | Connects, flash not confirmed |
 
 Everything in the next section is **a candidate, not a result**. If you try one, please [tell me how it went](compatibility.md#add-your-device-or-adapter).
