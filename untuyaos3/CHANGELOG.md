@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027.1.1
+
+- Rebuild on the personal Home Assistant Python 3.14 base release 2026.12.0 (Alpine 3.25), keeping the existing architecture support and application configuration.
+
 ## 2026.11.26
 
 - The WiFi App Helper is now found by its Home Assistant host name (`4c7fee11-wifi-helper`, configurable as *WiFi App Helper host*). The pairing secret and its generator are gone; update the helper to a release with protocol 4 first.
